@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="./manifest.json" />
+    <title>Cámara PWA</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        padding: 1rem;
+        max-width: 800px;
+        margin: auto;
+      }
+      #cameraContainer {
+        margin-top: 1rem;
+      }
+      video {
+        width: 100%;
+        max-width: 480px;
+        background: #000;
+        border-radius: 6px;
+      }
+      canvas {
+        display: block;
+        margin-top: 1rem;
+        max-width: 100%;
+      }
+      .controls {
+        margin-top: 0.5rem;
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 0.6rem 0.9rem;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        background: #fff;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Cámara PWA</h1>
+
+    <p>
+      Esta PWA permite abrir la cámara, tomar una foto y descargarla. Puedes
+      instalarla como aplicación desde el navegador (si tu navegador lo
+      soporta).
+    </p>
+
+    <div class="controls">
+      <button id="openCamera">Abrir Cámara</button>
+      <a id="downloadLink" style="display: none; align-self: center"
+        >Descargar foto</a
+      >
+    </div>
+
+    <div id="cameraContainer" style="display: none">
+      <video id="video" autoplay playsinline muted></video>
+      <div class="controls">
+        <button id="takePhoto">Tomar Foto</button>
+        <button id="closeCameraBtn">Cerrar Cámara</button>
+      </div>
+    </div>
+
+    <canvas id="canvas" style="display: none"></canvas>
+
+    <script src="./app.js"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("sw.js")
+          .then((reg) => console.log("Service Worker registrado:", reg.scope))
+          .catch((err) =>
+            console.warn("Error registrando Service Worker:", err)
+          );
+      }
+    </script>
+  </body>
+</html>
