@@ -58,6 +58,9 @@
 
     <div class="controls">
       <button id="openCamera">Abrir Cámara</button>
+      <button id="switchCameraBtn" disabled title="Cambiar cámara">
+        Cambiar Cámara
+      </button>
       <a id="downloadLink" style="display: none; align-self: center"
         >Descargar foto</a
       >
@@ -72,6 +75,12 @@
     </div>
 
     <canvas id="canvas" style="display: none"></canvas>
+
+    <div
+      id="gallery"
+      aria-label="Galería de fotos"
+      style="display: flex; gap: 0.5rem; overflow-x: auto; padding-top: 0.75rem"
+    ></div>
 
     <script src="./app.js"></script>
 
